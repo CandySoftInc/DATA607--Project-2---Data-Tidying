@@ -1,0 +1,47 @@
+---
+title: "Project 2 - Data Tidying Approach"
+author: "Ziaul Hoque"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: true
+    theme: flatly
+execute:
+  echo: true
+  warning: false
+---
+
+### Approach 1 : Baby names
+
+Dataset: [SSA Top Baby Names](https://www.ssa.gov/oact/babynames/top5names.html)
+
+For this dataset, I will use the Social Security Administration’s historical table of the five most popular male and female baby names by year. The original data is presented in a wide format, with separate columns for each ranked female and male name. I will first recreate and save the original structure as a CSV file so that the raw data is preserved before any transformations are performed. Using tidyr and dplyr, I will transform the dataset from wide to long format so that each row represents a single name for a particular year, sex, and rank. Instead of maintaining separate columns for each ranking and sex, the tidy dataset will contain variables such as year, sex, rank, and name. I will also standardize the variable names and check for missing or inconsistent values. After tidying the data, I will analyze how the most popular baby names have changed over time. I plan to identify names that appeared in the top five most frequently, determine which names held the number one position most often, and examine changes in naming patterns across years or decades. Visualizations will be used to show changes in name popularity and compare patterns between male and female names.
+
+#### Data Source
+
+The data for this analysis comes from the Social Security Administration (SSA) and contains the five most popular baby names for girls and boys for each year from 1926 through 2025. The original data was saved as `baby_names_raw.csv` and committed to GitHub before any transformations were performed. The raw dataset is stored in a wide format, with separate columns for each combination of sex and rank.
+
+### Approach 2 : BLS Unemployment
+
+Dataset :[BLS State Unemployment](https://www.bls.gov/news.release/archives/laus_04082026.htm)
+
+For this dataset, I will use state unemployment data from the U.S. Bureau of Labor Statistics. The original table reports unemployment rates for states across multiple time periods in separate columns, making it appropriate for a wide to long transformation. I will preserve the selected BLS table in its original wide structure as a CSV before performing any transformations. Using tidyr and dplyr, I will reshape the unemployment columns into a long format in which each row represents the unemployment rate for one state during one time period. The resulting dataset will contain variables such as state, period, and unemployment rate. I will standardize column names, convert values to appropriate data types, and investigate any missing or inconsistent observations. Using the tidy dataset, I will compare unemployment rates between the available periods and examine how unemployment changed across states. I plan to identify states with the largest increases and decreases, calculate summary statistics for unemployment rates, and compare individual states with the overall distribution. Visualizations will be used to display differences between states and changes over time.
+
+#### Data Source
+
+The data for this analysis comes from the U.S. Bureau of Labor Statistics (BLS) State Employment and Unemployment release. The dataset contains civilian labor force totals, numbers of unemployed individuals, and unemployment rates for U.S. states and selected areas across January 2025, November 2025, December 2025, and January 2026.
+
+The original table was saved as `unemployment_raw.csv` and committed to GitHub before any transformations were performed.
+
+### Approach 3 : Vehicle Theft
+
+Dataset: [Kia and Hyundai Vehicle Theft](https://docs.google.com/spreadsheets/d/1-6614t_Ata5k7oESrm-HAdF1uOe8aPGRaQECl44GYeE/edit?gid=0#gid=0)
+
+For this dataset, I will use the Motherboard/VICE News dataset containing Kia and Hyundai vehicle theft statistics across multiple U.S. cities. This dataset has a particularly wide structure because individual cities are distributed across many columns, with repeated measurements for Kia/Hyundai thefts, total vehicle thefts, and the percentage represented by Kia and Hyundai vehicles. I will first preserve the original wide data before using tidyr and dplyr to reorganize it into a tidy long format. The transformation will restructure the repeated city and measurement columns so that observations are represented by variables such as date, city, theft measure, and value. Where appropriate, I will further separate or transform variables so that Kia/Hyundai theft counts, total theft counts, and percentages can be analyzed consistently. I will also standardize variable names and document decisions concerning missing or inconsistent values. After tidying the dataset, I will analyze how Kia and Hyundai theft patterns changed over time and differed among cities. I plan to compare Kia/Hyundai thefts with overall vehicle thefts, examine changes in the percentage of vehicle thefts involving Kia and Hyundai vehicles, and identify cities with particularly large increases or high proportions. Time series and comparative visualizations will be used to show how these patterns vary across locations and over time.
+
+#### Data Source
+
+The data for this analysis comes from a dataset collected by Motherboard/Vice News examining vehicle thefts involving Kia and Hyundai vehicles across multiple U.S. cities. The original spreadsheet organizes cities horizontally, with repeated columns containing Kia/Hyundai thefts, total vehicle thefts, and percentages for each city across multiple reporting dates.
+
+The original data was preserved in its wide structure as `vehicle_theft_raw.csv` and committed to GitHub before any transformations were performed.
